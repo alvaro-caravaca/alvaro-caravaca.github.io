@@ -22,19 +22,11 @@
     
     <header class="header">
         
-        <!-- Creamos un logo que si se pulsa nos lleve al inicio de la pagina -->
         <a href="#home" class="header__logo">Alvaro <span>CJ</span></a>
 
-        <!-- Creamos un boton de menu hamburguesa que proviene de google icons. Este boton solo sera visible en dispositivos pequeños.
-        Para que el boton funcione tiene que haber una relacion entre el input y el label, 
-        por eso el for del label tiene que tener el mismo nombre que el id del input. 
-        El role button es por razones de accesibilidad, para que los lectores de pantalla lo reconozcan como un boton. -->
         <input type="checkbox" class="header__checkbox" id="header-menu">
         <label for="header-menu" class="material-symbols-outlined header__menu-icon" role="button">menu</label>
 
-        <!-- Creamos un menu de navegacion que en dispositivos pequeños estará oculto y se mostrará al pulsar el boton hamburguesa 
-        mientras que en dispositivos grandes estará siempre visible. He añadido esta parte (onclick="document.getElementById('header-menu').checked = false")
-        para que se cierre el menu al hacer clic en un enlace. -->
         <nav class="header__nav">
             <ul class="header__nav-list">
                 <li class="header__nav-item"><a href="#home" onclick="document.getElementById('header-menu').checked = false">Home</a></li>
@@ -49,16 +41,15 @@
     </header>
     
     <main class="profile" id="home">
-        <div class="profile__wrapper"> <!-- Caja que controla los limites de la seccion -->
+        <div class="profile__wrapper">
 
-            <!-- Imagen de perfil -->
+
             <div class="profile__img-container">
                 <img src="../static/images/alvaro_avatar_gradiente.png" class="profile__img" alt="Foto Alvaro Caravaca Jimeno" title="Foto Alvaro Caravaca Jimeno">
             </div>
 
             <div class="profile__data-container">
 
-                <!-- Descripción de perfil -->
                 <div class="profile__data">
                     <div class="profile__description">
                         <h1>Hi, I'm Alvaro <span>Caravaca Jimeno</span></h1>
@@ -67,8 +58,6 @@
                     </div>
                 </div>
 
-                <!-- Iconos de redes sociales. Al pulsar se abrira el enlace en una ventana nueva. Utilizo las etiquetas noopener noreferrer nofollow para mejorar la seguridad. 
-                noopener permite que la nueva página no tenga acceso a la página que la abrió, noreferrer evita que se envíe información de referencia y nofollow evita que se sigan los enlaces. -->
                 <div class="profile__socials">
                     <ul class="profile__social-icons">
                         <li>
@@ -95,7 +84,6 @@
         </div>
     </main>
 
-    <!-- Sección de educación -->
     <section class="education" id="education">
         <h2 class="education__title">Education</h2>
         
@@ -302,7 +290,6 @@
 
     </section>
 
-    <!-- Sección de proyectos -->
     <section class="projects" id="projects">
         <h2 class="projects__title">Projects</h2>
 
@@ -312,38 +299,7 @@
                 <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
                 <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
                 <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
-                <a href="https://github.com/alvaro-caravaca/portfolio" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
-                    <i class="material-symbols-outlined" aria-hidden="true">code</i>
-                    View on GitHub
-                </a>
-            </div>
-
-            <div class="projects__item">
-                <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
-                <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
-                <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
-                <a href="https://github.com/alvaro-caravaca/portfolio" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
-                    <i class="material-symbols-outlined" aria-hidden="true">code</i>
-                    View on GitHub
-                </a>
-            </div>
-
-            <div class="projects__item">
-                <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
-                <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
-                <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
-                <a href="https://github.com/alvaro-caravaca/portfolio" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
-                    <i class="material-symbols-outlined" aria-hidden="true">code</i>
-                    View on GitHub
-                </a>
-            </div>
-
-
-            <div class="projects__item">
-                <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
-                <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
-                <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
-                <a href="https://github.com/alvaro-caravaca/portfolio" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
+                <a href="https://github.com/alvaro-caravaca/alvaro-caravaca.github.io" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
                     <i class="material-symbols-outlined" aria-hidden="true">code</i>
                     View on GitHub
                 </a>
@@ -353,7 +309,6 @@
 
     </section>
 
-    <!-- Sección de contacto -->
     <section class="contact" id="contact">
         <h2 class="contact__title">Contact</h2>
 
@@ -381,7 +336,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="footer__divider"></div>
         <p class="footer__text-main">
@@ -393,4 +347,5 @@
     </footer>
 
 </body>
+
 </html>
