@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álvaro Portfolio</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="static/css/styles.css">
+
+    <!-- Link Google Icon  -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <!-- Link Google Fonts Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    
+    <header class="header">
+        
+        <!-- Creamos un logo que si se pulsa nos lleve al inicio de la pagina -->
+        <a href="#home" class="header__logo">Alvaro <span>CJ</span></a>
+
+        <!-- Creamos un boton de menu hamburguesa que proviene de google icons. Este boton solo sera visible en dispositivos pequeños.
+        Para que el boton funcione tiene que haber una relacion entre el input y el label, 
+        por eso el for del label tiene que tener el mismo nombre que el id del input. 
+        El role button es por razones de accesibilidad, para que los lectores de pantalla lo reconozcan como un boton. -->
+        <input type="checkbox" class="header__checkbox" id="header-menu">
+        <label for="header-menu" class="material-symbols-outlined header__menu-icon" role="button">menu</label>
+
+        <!-- Creamos un menu de navegacion que en dispositivos pequeños estará oculto y se mostrará al pulsar el boton hamburguesa 
+        mientras que en dispositivos grandes estará siempre visible. He añadido esta parte (onclick="document.getElementById('header-menu').checked = false")
+        para que se cierre el menu al hacer clic en un enlace. -->
+        <nav class="header__nav">
+            <ul class="header__nav-list">
+                <li class="header__nav-item"><a href="#home" onclick="document.getElementById('header-menu').checked = false">Home</a></li>
+                <li class="header__nav-item"><a href="#education" onclick="document.getElementById('header-menu').checked = false">Education</a></li>
+                <li class="header__nav-item"><a href="#skills" onclick="document.getElementById('header-menu').checked = false">Skills</a></li>
+                <li class="header__nav-item"><a href="#projects" onclick="document.getElementById('header-menu').checked = false">Projects</a></li>
+                <li class="header__nav-item"><a href="#contact" onclick="document.getElementById('header-menu').checked = false">Contact</a></li>
+            </ul>
+        </nav>
+
+        
+    </header>
+    
+    <main class="profile" id="home">
+        <div class="profile__wrapper"> <!-- Caja que controla los limites de la seccion -->
+
+            <!-- Imagen de perfil -->
+            <div class="profile__img-container">
+                <img src="../static/images/alvaro_avatar_gradiente.png" class="profile__img" alt="Foto Alvaro Caravaca Jimeno" title="Foto Alvaro Caravaca Jimeno">
+            </div>
+
+            <div class="profile__data-container">
+
+                <!-- Descripción de perfil -->
+                <div class="profile__data">
+                    <div class="profile__description">
+                        <h1>Hi, I'm Alvaro <span>Caravaca Jimeno</span></h1>
+                        <h3><span>DevOps Engineer</span></h3>
+                        <p>I am a DevOps Engineer based in Spain with a passion for building robust and scalable systems. I bring solid experience in designing CI/CD pipelines and managing microservices using Kubernetes and Helm. My expertise covers cloud infrastructure on AWS and Azure, leveraging Terraform and Ansible for automation, and includes EKS, AKS, and PostgreSQL database administration. I thrive in dynamic, high-demand settings and am always eager to learn, collaborate, and drive continuous improvements.</p>
+                    </div>
+                </div>
+
+                <!-- Iconos de redes sociales. Al pulsar se abrira el enlace en una ventana nueva. Utilizo las etiquetas noopener noreferrer nofollow para mejorar la seguridad. 
+                noopener permite que la nueva página no tenga acceso a la página que la abrió, noreferrer evita que se envíe información de referencia y nofollow evita que se sigan los enlaces. -->
+                <div class="profile__socials">
+                    <ul class="profile__social-icons">
+                        <li>
+                            <a class="linkedin" href="https://www.linkedin.com/in/alvarocaravacajimeno/" target="_blank" rel="noopener noreferrer nofollow">
+                                <img class="icon-socials linkedin-icon" src="../static/images/linkedin_green.png" alt="Link to LinkedIn">
+                            </a>
+                        </li> 
+                        
+                        <li>
+                            <a class="github" href="https://github.com/alvaro-caravaca" target="_blank" rel="noopener noreferrer nofollow">
+                                <img class="icon-socials github-icon" src="../static/images/github_green.png" alt="Link to GitHub">
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="email" href="mailto:alvarocaravacajimeno@gmail.com">
+                                <img class="icon-socials email-icon" src="../static/images/email_green.png" alt="Link to Email">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Sección de educación -->
+    <section class="education" id="education">
+        <h2 class="education__title">Education</h2>
+        
+        <div class="education__specialty-container">
+
+            <div class="education__specialty">
+                <div class="education__center">
+                    <img class="education__img" src="../static/images/umh_logo.jpg" alt="Logo Universidad Miguel Hernández" title="Logo Universidad Miguel Hernández">
+                </div>
+                <div class="education__description">
+                    <h4 class="education__specialty-name">Master’s Degree in Telecommunications Engineering</h4>
+                    <p class="education__specialty-description">Miguel Hernández University</p>
+                    <p class="education__specialty-description">2020 - 2022</p>
+                </div>
+           </div>
+
+            <div class="education__specialty">
+                <div class="education__center">
+                    <img class="education__img" src="../static/images/umh_logo.jpg" alt="Logo Universidad Miguel Hernández" title="Logo Universidad Miguel Hernández">
+                </div>
+                <div class="education__description">
+                    <h4 class="education__specialty-name">Bachelor’s Degree in Telecommunication Technologies Engineering</h4>
+                    <p class="education__specialty-description">Miguel Hernández University</p>
+                    <p class="education__specialty-description">2014 - 2019</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="skills" id="skills">
+        <h2 class="skills__title">Skills</h2>
+        <div class="skills-container">
+
+
+            <div class="skills__item">
+                <img src="../static/images/azure.png" class="skills__item-logo" alt="Logo Azure" title="Logo Azure">
+                <h4 class="skills__item-name">Azure</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/aws.png" class="skills__item-logo" alt="Logo AWS" title="Logo AWS">
+                <h4 class="skills__item-name">AWS</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/gcp.png" class="skills__item-logo" alt="Logo GCP" title="Logo GCP">
+                <h4 class="skills__item-name">GCP</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/ansible.png" class="skills__item-logo" alt="Logo Ansible" title="Logo Ansible">
+                <h4 class="skills__item-name">Ansible</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/terraform.webp" class="skills__item-logo" alt="Logo Terraform" title="Logo Terraform">
+                <h4 class="skills__item-name">Terraform</h4>
+            </div>        
+
+            <div class="skills__item">
+                <img src="../static/images/docker.png" class="skills__item-logo" alt="Logo Docker" title="Logo Docker">
+                <h4 class="skills__item-name">Docker</h4>
+            </div>
+
+
+            <div class="skills__item">
+                <img src="../static/images/kubernetes.png" class="skills__item-logo" alt="Logo Kubernetes" title="Logo Kubernetes">
+                <h4 class="skills__item-name">Kubernetes</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/helm.png" class="skills__item-logo" alt="Logo Helm" title="Logo Helm">
+                <h4 class="skills__item-name">Helm</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/velero.png" class="skills__item-logo" alt="Logo Velero" title="Logo Velero">
+                <h4 class="skills__item-name">Velero</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/istio.png" class="skills__item-logo" alt="Logo Istio" title="Logo Istio">
+                <h4 class="skills__item-name">Istio</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/argo-cd.png" class="skills__item-logo" alt="Logo Argo CD" title="Logo Argo CD">
+                <h4 class="skills__item-name">Argo CD</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/github-logo.png" class="skills__item-logo" alt="Logo GitHub" title="Logo GitHub">
+                <h4 class="skills__item-name">GitHub</h4>
+            </div>
+        
+            <div class="skills__item">
+                <img src="../static/images/gitlab.png" class="skills__item-logo" alt="Logo GitLab" title="Logo GitLab">
+                <h4 class="skills__item-name">GitLab</h4>
+            </div>
+        
+            <div class="skills__item">
+                <img src="../static/images/jenkins.png" class="skills__item-logo" alt="Logo Jenkins" title="Logo Jenkins">
+                <h4 class="skills__item-name">Jenkins</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/vault.png" class="skills__item-logo" alt="Logo Vault" title="Logo Vault">
+                <h4 class="skills__item-name">Vault</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/consul.png" class="skills__item-logo" alt="Logo Consul" title="Logo Consul">
+                <h4 class="skills__item-name">Consul</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/postgresql.png" class="skills__item-logo" alt="Logo PostgreSQL" title="Logo PostgreSQL">
+                <h4 class="skills__item-name">PostgreSQL</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/prometheus.png" class="skills__item-logo" alt="Logo Prometheus" title="Logo Prometheus">
+                <h4 class="skills__item-name">Prometheus</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/elasticsearch.png" class="skills__item-logo" alt="Logo Elasticsearch" title="Logo Elasticsearch">
+                <h4 class="skills__item-name">Elasticsearch</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/logstash.png" class="skills__item-logo" alt="Logo Logstash" title="Logo Logstash">
+                <h4 class="skills__item-name">Logstash</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/kibana.png" class="skills__item-logo" alt="Logo Kibana" title="Logo Kibana">
+                <h4 class="skills__item-name">Kibana</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/grafana.png" class="skills__item-logo" alt="Logo Grafana" title="Logo Grafana">
+                <h4 class="skills__item-name">Grafana</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/sonarqube.png" class="skills__item-logo" alt="Logo SonarQube" title="Logo SonarQube">
+                <h4 class="skills__item-name">SonarQube</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/nexus.png" class="skills__item-logo" alt="Logo Nexus" title="Logo Nexus">
+                <h4 class="skills__item-name">Nexus</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/bitbucket.png" class="skills__item-logo" alt="Logo Bitbucket" title="Logo Bitbucket">
+                <h4 class="skills__item-name">Bitbucket</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/salesforce.png" class="skills__item-logo" alt="Logo Salesforce" title="Logo Salesforce">
+                <h4 class="skills__item-name">Salesforce</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/jira.png" class="skills__item-logo" alt="Logo Jira" title="Logo Jira">
+                <h4 class="skills__item-name">Jira</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/confluence.png" class="skills__item-logo" alt="Logo Confluence" title="Logo Confluence">
+                <h4 class="skills__item-name">Confluence</h4>
+            </div>
+        
+            <div class="skills__item">
+                <img src="../static/images/katalon.png" class="skills__item-logo" alt="Logo Katalon" title="Logo Katalon">
+                <h4 class="skills__item-name">Katalon</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/python.png" class="skills__item-logo" alt="Logo Python" title="Logo Python">
+                <h4 class="skills__item-name">Python</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/java.png" class="skills__item-logo" alt="Logo Java" title="Logo Java">
+                <h4 class="skills__item-name">Java</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/html.png" class="skills__item-logo" alt="Logo HTML" title="Logo HTML">
+                <h4 class="skills__item-name">HTML</h4>
+            </div>
+
+            <div class="skills__item">
+                <img src="../static/images/css.png" class="skills__item-logo" alt="Logo CSS" title="Logo CSS">
+                <h4 class="skills__item-name">CSS</h4>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Sección de proyectos -->
+    <section class="projects" id="projects">
+        <h2 class="projects__title">Projects</h2>
+
+        <div class="projects__container">
+
+            <div class="projects__item">
+                <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
+                <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
+                <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
+                <a href="https://github.com/alvaro-caravaca/portfolio" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
+                    <i class="material-symbols-outlined" aria-hidden="true">code</i>
+                    View on GitHub
+                </a>
+            </div>
+
+            <div class="projects__item">
+                <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
+                <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
+                <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
+                <a href="https://github.com/alvaro-caravaca/portfolio" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
+                    <i class="material-symbols-outlined" aria-hidden="true">code</i>
+                    View on GitHub
+                </a>
+            </div>
+
+            <div class="projects__item">
+                <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
+                <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
+                <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
+                <a href="https://github.com/alvaro-caravaca/portfolio" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
+                    <i class="material-symbols-outlined" aria-hidden="true">code</i>
+                    View on GitHub
+                </a>
+            </div>
+
+
+            <div class="projects__item">
+                <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
+                <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
+                <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
+                <a href="https://github.com/alvaro-caravaca/portfolio" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
+                    <i class="material-symbols-outlined" aria-hidden="true">code</i>
+                    View on GitHub
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Sección de contacto -->
+    <section class="contact" id="contact">
+        <h2 class="contact__title">Contact</h2>
+
+        <div class="contact__container">
+
+                <ul class="contact__social-icons">
+                    <li>
+                        <a class="linkedin" href="https://www.linkedin.com/in/alvarocaravacajimeno/" target="_blank" rel="noopener noreferrer nofollow">
+                            <img class="icon-socials linkedin-icon" src="../static/images/linkedin_green.png" alt="Link to LinkedIn">
+                        </a>
+                    </li> 
+                        
+                    <li>
+                        <a class="github" href="https://github.com/alvaro-caravaca" target="_blank" rel="noopener noreferrer nofollow">
+                            <img class="icon-socials github-icon" src="../static/images/github_green.png" alt="Link to GitHub">
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="email" href="mailto:alvarocaravacajimeno@gmail.com">
+                            <img class="icon-socials email-icon" src="../static/images/email_green.png" alt="Link to Email">
+                        </a>
+                    </li>
+                </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer__divider"></div>
+        <p class="footer__text-main">
+            Made with ❤️ by <strong>Álvaro Caravaca Jimeno</strong>
+        </p>
+        <p class="footer__text" style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.8;">
+            © 2025 • DevOps Engineer • Portfolio
+        </p>
+    </footer>
+
+</body>
+</html>

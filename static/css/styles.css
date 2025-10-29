@@ -1,0 +1,796 @@
+* {
+    box-sizing: border-box; /* Todos los elementos usan border-box para que el padding y el border se incluyan en el ancho y alto total */
+    scroll-behavior: smooth; /* Suaviza el desplazamiento al hacer clic en enlaces internos */
+    margin: 0; /* Elimina el margen por defecto */
+    padding: 0; /* Elimina el padding por defecto */
+    font-family: "Montserrat"; /* Fuente principal de la página */
+    text-decoration: none; /* Eliminar subrayado de los enlaces */
+}
+
+body {
+    /* Creamos unas variables CSS para los colores principales del sitio */
+    --main-bg-color: #080808;
+    --second-bg-color: #101010;
+    --text-color: #fff;
+    --main-color: #0dd65af5;
+
+    background-color: var(--main-bg-color); /* Color de fondo oscuro */
+    color: var(--text-color); /* Color de texto claro */
+}
+
+/* --------- HEADER SECTION --------- */
+
+.header {
+    position: sticky; /* Hacer que el header sea fijo */
+    width: 100%; /* Ancho completo */
+    top: 0px; /* Posición en la parte superior */
+    background-color: rgba(0, 0, 0, 0.3); /* Fondo oscuro para el header */
+    backdrop-filter: blur(10px); /* Desenfoque del fondo detrás del header */ /* TO DO: entender */
+    display: flex; /* Usar flexbox para layout */
+    justify-content: space-between; /* Espacio entre elementos */
+    align-items: center; /* Alinear verticalmente los elementos */
+    z-index: 1000; /* Asegurar que el header esté por encima de otros elementos */
+
+    /* Estilos de contenedor en funcion del ancho del header */
+    container-type: inline-size; /* Habilitar contenedores de tamaño en línea */
+    container-name: header; /* Nombrar el contenedor como 'header' */
+}
+
+.header__logo {
+    text-wrap: nowrap; /* Evitar que el icono se divida en varias líneas */
+    margin: 10px 30px; /* Margen alrededor del logo */
+    font-size: 1.5rem; /* Tamaño de fuente más grande para el logo */
+    color: var(--text-color); /* Color blanco para el logo */
+    font-weight: 800; /* Negrita para el logo */
+    transition: transform 0.3s ease-in-out; /* Transición de 0.3 segundos para el efecto hover. ease-in-out: comienza lenta, se acelera en el medio, y termina lenta */
+}
+
+.header__logo:hover {
+    transform: scale(1.1); /* Aumentar el tamaño del logo al hacer hover */
+}
+
+span {
+    background: linear-gradient(90deg, #bada05, #0cd65af5); /* Degradado de color para el logo */
+    background-clip: text; /* Recortar el fondo al texto */
+    color: transparent
+}
+
+.header__menu-icon {
+    color: var(--main-color); /* Color blanco para el icono */
+    margin: 10px 20px; /* Margen alrededor del logo */
+
+    /* En nuestro caso no esta en posicion absoluta. En un futuro lo eliminaremos. TO DO: eliminar */
+
+    /* position: absolute; Posición absoluta para el icono del menú */
+    /* right: 10px; Posición desde la derecha */
+}
+
+.header__checkbox {
+    display: none; /* Ocultar el checkbox */
+}
+
+.header__nav {
+    display: none; /* Ocultar la navegación por defecto */
+
+    /* Los siguientes estilos se aplican cuando el checkbox está marcado */
+    position: absolute; /* Posición fija para cubrir toda la pantalla */
+    height: 100vh; /* Altura completa */
+    width: 100vw; /* Ancho completo de la ventana */
+    top: 0px; /* Empezar debajo del header */
+    z-index: -10; /* Por debajo del header (que tiene z-index: 1000) pero por encima del contenido */
+    background-color: var(--main-bg-color); /* Fondo oscuro para el header */
+    
+}
+
+.header__nav-list {
+    display: flex; /* Usar flexbox para la lista de navegación */
+    flex-direction: column; /* Disponer los elementos en columna */
+    height: 40vh; /* Una altura de 40vh. Se observa cuando se presiona el checkbox y el menu de navegación se despliega */
+    margin: auto; /* Para centrar el nav en el eje horizontal */
+    justify-content: space-evenly; /* Espacio uniforme entre elementos */
+}
+
+.header__checkbox:checked ~ .header__nav {
+    display: flex; /* Cuando el header__checkbox esté marcado, encuentra el header__nav que viene después en el codigo html y muéstralo.
+                    Ademas ponemos display: flex para que luego con el margin: auto en header__nav-list se centre el contenido*/
+}
+
+.header__nav-item {
+    list-style: none; /*Elimina los puntos de las listas */  
+}
+
+.header__nav-item a {
+    font-size: 0.9rem; /* Tamaño de fuente ligeramente más grande para los enlaces */
+    color: var(--text-color); /* Color blanco para los enlaces */
+    
+    font-weight: 600; /* Peso de fuente medio para los enlaces */
+    border-bottom: 3px solid transparent; /* Línea inferior transparente por defecto */
+    transition: color 0.3s ease-in-out, border-bottom 0.3s ease-in-out;
+
+}
+
+.header__nav-item a:hover {
+    color: var(--main-color); /* Color principal para los enlaces al hacer hover */
+    border-bottom: 3px solid var(--main-color); /* Línea inferior del color principal al hacer hover */
+}
+
+
+/* --------- HEADER MEDIA QUERIES --------- */
+
+@container header (min-width: 600px) {
+
+    .header__nav {
+        display: flex; /* Mostrar navegación */
+        position: static; /* Posición natural en el flujo */
+        justify-content: center; /* Centrar el contenido del nav */
+        height: auto; /* Altura automática */
+        width: auto; /* Ancho automático */
+        margin: auto; /* Centrar el nav en el eje horizontal */
+        background-color: transparent; /* Fondo transparente para resoluciones grandes */
+    }
+    
+    .header__nav-list {
+        flex-direction: row; /* Disponer los elementos en fila */
+        height: auto; /* Altura automática */
+        width: auto; /* Ancho automático */
+        gap: 30px; /* Espacio entre los elementos del nav */
+        
+    }
+    
+    .header .header__menu-icon { /* Tuve que especificar .header para aumentar la especificidad y que funcione */
+        display: none; /* Ocultar el icono del menú en pantallas grandes */
+    }
+
+    
+}
+
+/* --------- HEADER ENDS --------- */
+
+/* --------- PROFILE SECTION --------- */
+
+.profile {
+    min-height: 100vh; /* Altura mínima del 100% de la ventana gráfica */
+
+    /* Estilos de contenedor en funcion del ancho del header */
+    container-name: profile; /* Nombrar el contenedor como 'profile' */
+    container-type: inline-size; /* Habilitar contenedores de tamaño en línea */
+}
+
+.profile__wrapper {
+  display: flex; /* Usar flexbox para layout */
+  flex-direction: column; /* Disponer los elementos en columna */
+  justify-content: center; /* Centrar verticalmente el contenido */
+  max-width: 1400px; /* Ancho máximo del contenedor */
+  margin: auto;
+}
+
+.profile__data-container {
+  max-width: 600px; /* Ancho máximo del contenedor de datos del perfil */
+  padding: 20px; /* Espaciado interno */
+}
+
+h1 {
+    text-wrap: balance; /* Balancear el texto en varias líneas */
+    margin-bottom: 20px; /* Espacio debajo del título */
+}
+
+h3 {
+    text-wrap: balance; /* Balancear el texto en varias líneas */
+    margin-bottom: 10px; /* Espacio debajo del título */
+}
+
+.profile p {
+    text-wrap: pretty; /* Mejorar el ajuste del texto en párrafos */
+    font-size: 0.8rem; /* Tamaño de fuente más pequeño para párrafos */
+    text-align: justify; /* Justificar el texto para que las líneas terminen uniformemente */
+    line-height: 1.3; /* Mejor espaciado entre líneas para facilitar la lectura */
+}
+
+.profile__img-container {
+  max-height: 600px; /* Altura máxima de la imagen */
+  margin: auto; /* Centrar la imagen horizontalmente */
+  
+}
+
+.profile__img {
+    margin-top: 20px; /* Separación superior */
+    width: 200px; /* Tamaño pequeño para móviles */
+    max-width: 100%; /* No exceder el contenedor */
+    border-radius: 50%; /* Hacer la imagen circular */
+    box-shadow: 0 0 25px var(--main-color); /* Sombra alrededor de la imagen */
+    transition: box-shadow 0.4s ease-in-out; /* Transición suave para el efecto hover */
+}
+
+.profile__img:hover {
+    box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color), 0 0 100px var(--main-color); /* Aumentar la sombra al hacer hover */
+
+}
+
+
+
+.profile__social-icons {
+    display: flex;
+    list-style: none; /*Elimina los puntos de las listas */ 
+    gap: 40px; /* Espacio entre los iconos - DEBE estar en el contenedor flex */
+    justify-content: center; /* Centrar horizontalmente los iconos */
+    align-items: center; /* Centrar verticalmente los iconos */
+    margin-top: 5px; /* Separación superior */
+}
+
+.profile__social-icons li {
+    flex-direction: column; /* Disponer los elementos en columna */
+    align-items: center; /* Alinear verticalmente los elementos */
+  
+}
+
+.icon-socials {
+    list-style: none; /*Elimina los puntos de las listas */  
+    width: 30px; /* Tamaño de los iconos sociales */
+    border-radius: 50%; /* Bordes redondeados */
+    margin-top: 20px; /* Separación superior */
+    border: 2px solid var(--main-color); /* Borde de los iconos sociales */
+    padding: 2px;
+    box-shadow: 0 0 25px var(--main-color); /* Sombra alrededor de los iconos */
+    transition: transform 0.3s ease-in-out; /* Transición suave para el efecto hover */
+}
+
+.icon-socials:hover {
+    transform: scale(1.5); /* Aumentar el tamaño del icono al hacer hover */
+    box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color), 0 0 100px var(--main-color); /* Sombra alrededor de los iconos */
+}
+
+/* --------- PROFILE MEDIA QUERIES --------- */
+
+@container profile (min-width: 720px) {
+
+    .profile__img {
+        width: auto; /* Tamaño grande para desktop */
+    }
+
+    .profile__wrapper {
+        flex-direction: row; /* Disponer los elementos en fila */
+        padding: 20px; /* Espaciado interno */
+        height: 70vh; /* Altura del 90% de la ventana gráfica */
+    }
+
+    .profile__data-container {
+        display: flex; /* Usar flexbox para layout */
+        flex-direction: column; /* Disponer los elementos en columna */
+        align-items: center; /* Alinear verticalmente los elementos */
+        justify-content: center; /* Centrar verticalmente el contenido */
+    }
+
+    .profile__data {
+        max-width: 620px; /* Ancho máximo del contenedor de datos del perfil */
+    }
+
+    .profile__img-container {
+        max-height: initial; /* Eliminar la altura máxima de la imagen */
+        display: flex; /* Usar flexbox para layout */
+        align-items: center; /* Alinear verticalmente los elementos */
+    }
+
+    .profile__img {
+        width: 100%; /* Ajustar el tamaño máximo de la imagen al contenedor */
+        object-fit: cover; /* Asegurar que la imagen cubra el contenedor sin distorsionarse */
+        width: 620px; /* Ancho maximo de 620px */
+    }
+    
+
+
+}
+
+/* --------- PROFILE ENDS --------- */
+
+/* --------- EDUCATION SECTION --------- */
+
+
+.education {
+    background-color: var(--second-bg-color); /* Fondo oscuro secundario */
+    min-height: 100vh; /* Altura mínima del contenedor igual a la ventana gráfica */
+
+    /* Estilos de contenedor en funcion del ancho del header */
+    container-name: education; /* Nombrar el contenedor como 'education' */
+    container-type: inline-size; /* Habilitar contenedores de tamaño en línea */
+}
+
+.education__title {
+    text-align: center; /* Centrar el texto */
+    width: 100%; /* Asegurar ancho completo */
+    padding: 10vh 0 5vh 0; /* Espacio superior del 10% de la ventana y 5% inferior */
+    background: linear-gradient(90deg, #bada05, #0cd65af5); /* Degradado de color para el logo */
+    background-clip: text; /* Recortar el fondo al texto */
+    color: transparent;
+}
+
+
+.education__specialty-container {
+    display: flex; /* Usar flexbox para layout */
+    flex-direction: column; /* Disponer los elementos en columna */
+    align-items: center; /* Alinear verticalmente los elementos */
+    justify-content: center; /* Centrar verticalmente el contenido */
+    margin: auto; /* Centrar el contenedor */
+    max-width: 1400px; /* Ancho máximo del contenedor */
+}
+
+.education__specialty {
+    display: flex;
+    flex-direction: column; /* Columna en móviles por defecto */
+    width: 95%; /* Aprovechar casi todo el ancho en móvil */
+    min-height: auto; /* Altura automática en móvil */
+    border-radius: 0.5rem; /* Bordes redondeados */
+    text-align: center; /* Centrar el texto */
+    position: relative; /* Posición relativa para el contenido absoluto */
+    margin-top: 1rem; /* Menos margen en móvil */
+    align-items: stretch; /* Asegurar que los elementos hijos ocupen todo el ancho */
+    color: var(--main-bg-color); /* Color del texto */
+
+    background: linear-gradient(90deg, #bada05, #0cd65af5);
+    border: var(--main-color) solid 2px;
+    box-shadow: 0 0 25px var(--main-color);
+    transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+.education__specialty:hover {
+    transform: scale(1.05); /* Aumentar el tamaño del icono al hacer hover */
+    box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color), 0 0 100px var(--main-color); /* Sombra alrededor de los iconos */
+}
+
+
+.education__center {
+    flex: 1; /* Ocupa el mismo espacio que la descripción */
+    width: 100%; /* Ancho completo */
+    background-color: heridit; /* Mantener el fondo heredado */
+    display: flex; /* Usar flexbox para layout */
+    justify-content: center; /* Centrar horizontalmente */
+    align-items: center; /* Alinear verticalmente */
+    padding: 0.5rem; /* Menos padding en móvil */
+    order: 1; /* Imagen primero en móvil */
+}
+
+.education__img {
+    width: 60px; /* Tamaño pequeño para móvil */
+    height: 60px; /* Tamaño pequeño para móvil */
+    max-width: 100%; /* Asegurar que la imagen no exceda el contenedor */
+    object-fit: contain; /* Mantener la proporción de la imagen */
+    border-radius: 4px; /* Bordes redondeados */
+}
+
+
+.education__description {
+    flex-grow: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centrar verticalmente el contenido */
+    background-color: heridit; /* Mantener el fondo heredado */
+    padding: 0.75rem; /* Menos padding en móvil */
+    
+    order: 2; /* Descripción después de imagen en móvil */
+}
+
+/* --------- EDUCATION MEDIA QUERIES --------- */
+
+/* Tablet y pantallas medianas (768px+) */
+@container education (min-width: 768px) {
+    .education__specialty {
+        flex-direction: row; /* Cambiar a fila en pantallas más grandes */
+        width: 85%; /* Menos ancho en tablet */
+        margin-top: 1.5rem;
+        min-height: 200px; /* Altura mínima para tablet */
+    }
+    
+    .education__center {
+        flex: 1 1 20rem;
+        min-width: 200px;
+        padding: 1rem; /* Más padding en tablet */
+        order: initial; /* Orden normal */
+    }
+    
+    .education__img {
+        width: 100px; /* Imagen más grande en tablet */
+        height: 100px;
+        max-height: 150px;
+        min-height: 80px;
+    }
+    
+    .education__description {
+        flex-grow: 3; /* Crecer más en tablet */
+        padding: 1rem; /* Más padding en tablet */
+        order: initial; /* Orden normal */
+    }
+}
+
+/* Desktop y pantallas grandes (1024px+) */
+@container education (min-width: 1024px) {
+    .education__specialty {
+        width: 80%; /* Ancho original para desktop */
+        margin-top: 2rem;
+        min-height: 300px; /* Altura completa para desktop */
+    }
+    
+    .education__img {
+        width: auto; /* Tamaño automático para desktop */
+        height: auto;
+        max-height: 150px;
+        min-height: 100px;
+    }
+}
+
+/* --------- EDUCATION ENDS --------- */
+
+/* --------- SKILLS SECTION --------- */
+
+.skills {
+    background-color: var(--main-bg-color); /* Fondo oscuro secundario */
+    min-height: 100vh; /* Altura mínima del contenedor igual a la ventana gráfica */
+
+    /* Estilos de contenedor en funcion del ancho del header */
+    container-name: skills; /* Nombrar el contenedor como 'skills' */
+    container-type: inline-size; /* Habilitar contenedores de tamaño en línea */
+}
+
+.skills__title {
+    text-align: center; /* Centrar el texto */
+    width: 100%; /* Asegurar ancho completo */
+    padding: 10vh 0 5vh 0; /* Espacio superior del 10% de la ventana y 5% inferior */
+    background: linear-gradient(90deg, #bada05, #0cd65af5); /* Degradado de color para el logo */
+    background-clip: text; /* Recortar el fondo al texto */
+    color: transparent;
+}
+
+.skills-container {
+    background-color: var(--second-bg-color); /* Fondo oscuro secundario */
+    border-radius: 0.5rem; /* Bordes redondeados */
+    display: grid; /* Activamos grid en el contenedor de proyectos */
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); /* Cambio a auto-fill para mejor control */
+    justify-content: center; /* Centrar el grid completo */
+    max-width: 1400px; /* Ancho máximo del contenedor */
+    margin: 0 10px; /* Margen horizontal para móvil */
+    
+    gap: 12px; /* Espacio entre los elementos hijos */
+    padding: 12px; /* Padding alrededor del contenedor */
+}
+
+
+.skills__item {
+    background: linear-gradient(90deg, #bada05, #0cd65af5); /* Degradado de color para el logo */
+    background-position: center; /* Centrado de la imagen de fondo */
+    background-size: cover; /* La imagen de fondo cubre todo el contenedor */
+    display: grid; /* Activamos grid en el contenedor de proyecto */
+    place-content: center; /* Centramos el contenido del contenedor */
+    border-radius: 8px; /* Bordes redondeados del contenedor de proyecto */
+    padding: 6px 12px; /* Padding alrededor del texto */
+    transition: transform 0.3s ease-in-out;
+}
+
+.skills__item:hover {
+    transform: scale(1.05);
+}
+
+.skills__item-logo {
+    width: 80px; /* Tamaño pequeño para móvil */
+    height: 80px; /* Tamaño pequeño para móvil */
+    max-width: 100%; /* Asegurar que la imagen no exceda el contenedor */
+    object-fit: contain; /* Mantener la proporción de la imagen */
+    margin: auto; /* Centrar la imagen horizontalmente */
+}
+
+.skills__item-name {
+    
+    font-size: 0.9rem; /* Tamaño de fuente ligeramente más grande */
+    font-weight: 600; /* Peso de fuente medio */
+    color: var(--main-bg-color); /* Color del texto */
+    text-align: center; /* Centrar el texto */
+}
+
+/* --------- SKILLS MEDIA QUERIES --------- */
+
+/* Tablet y pantallas medianas (768px+) */
+@container skills (min-width: 768px) {
+    .skills-container {
+        margin: 0 auto; /* Centrar perfectamente en pantallas grandes */
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Columnas más anchas en tablet */
+    }
+    
+    .skills__item-logo {
+        width: 100px; /* Logos más grandes en tablet */
+        height: 100px;
+    }
+}
+
+/* Desktop y pantallas grandes (1024px+) */
+@container skills (min-width: 1024px) {
+    .skills-container {
+        margin: 0 auto; /* Centrar perfectamente */
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Columnas aún más anchas en desktop */
+        padding: 24px; /* Más padding en desktop */
+    }
+    
+    .skills__item-logo {
+        width: 120px; /* Logos más grandes en desktop */
+        height: 120px;
+    }
+}
+
+/* --------- SKILLS ENDS --------- */
+
+/* --------- PROJECTS SECTION --------- */
+
+.projects {
+    background-color: var(--second-bg-color); /* Fondo oscuro secundario */
+    min-height: 100vh; /* Altura mínima del contenedor igual a la ventana gráfica */
+    padding-bottom: 10vh; /* Espacio inferior para evitar que el contenido quede muy pegado al final */
+
+    /* Estilos de contenedor en funcion del ancho del header */
+    container-name: projects; /* Nombrar el contenedor como 'projects' */
+    container-type: inline-size; /* Habilitar contenedores de tamaño en línea */
+}
+
+.projects__title {
+    text-align: center; /* Centrar el texto */
+    width: 100%; /* Asegurar ancho completo */
+    padding: 10vh 0 5vh 0; /* Espacio superior del 10% de la ventana y 5% inferior */
+    background: linear-gradient(90deg, #bada05, #0cd65af5); /* Degradado de color para el logo */
+    background-clip: text; /* Recortar el fondo al texto */
+    color: transparent;
+}
+
+.projects__container {
+    background-color: var(--main-bg-color); /* Fondo oscuro secundario */
+    border-radius: 0.5rem; /* Bordes redondeados */
+    display: flex; /* Usar flexbox para layout */
+    flex-direction: column; /* Columna en móvil por defecto */
+    align-items: center; /* Alinear verticalmente los elementos */
+    justify-content: center; /* Centrar verticalmente el contenido */
+    margin: auto; /* Centrar el contenedor */
+    max-width: 1400px; /* Ancho máximo del contenedor */
+    gap: 1rem; /* Espacio entre proyectos */
+    padding: 5% 5% 8% 5%; /* Padding: top right bottom left - más padding inferior */
+}
+
+.projects__item {
+    background: linear-gradient(90deg, #bada05, #0cd65af5); /* Degradado de color el fondo de las cajas*/
+    border-radius: 0.5rem; /* Bordes redondeados */
+    width: 95%; /* Aprovechar casi todo el ancho en móvil */
+    min-height: 77vh; /* Altura mínima para los proyectos */
+    margin-top: 1rem; /* Menos margen en móvil */
+    color: var(--main-bg-color); /* Color del texto */
+    padding: 1rem;
+    
+    /* Flexbox para organizar el contenido */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    box-shadow: 0 0 15px var(--main-color); /* Sombra alrededor de los proyectos */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.projects__item:hover {
+    transform: translateY(-5px); /* Efecto hover para los proyectos */
+    box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color); /* Sombra más intensa al hacer hover */
+}
+
+
+
+.projects__item-img {
+    width: 80%; /* Tamaño pequeño para móvil */
+    margin: auto; /* Centrar la imagen horizontalmente */
+    max-width: 100%; /* Asegurar que la imagen no exceda el contenedor */
+    object-fit: contain; /* Mantener la proporción de la imagen */
+    border-radius: 4px; /* Bordes redondeados */
+}
+
+.projects__github-btn {
+    display: inline-flex; /* Flexbox para alinear ícono y texto */
+    align-items: center; /* Centrar verticalmente ícono y texto */
+    justify-content: center; /* Centrar contenido horizontalmente */
+    gap: 8px; /* Espacio entre ícono y texto */
+    
+    background-color: var(--main-bg-color); /* Fondo oscuro */
+    color: var(--main-color); /* Texto verde */
+    
+    padding: 12px 24px; /* Más espaciado para look de botón */
+    border-radius: 30px; /* Bordes más redondeados */
+    text-decoration: none; /* Sin subrayado */
+    font-weight: 600; /* Texto en negrita */
+    font-size: 0.95rem; /* Tamaño de fuente ligeramente mayor */
+    
+    border: 2px solid var(--main-color); /* Borde verde */
+    outline: none; /* Sin outline por defecto */
+    cursor: pointer; /* Cursor de botón */
+    
+    margin-top: auto; /* Empujar el botón hacia abajo */
+    align-self: center; /* Centrar horizontalmente */
+    
+    /* Propiedades de botón */
+    user-select: none; /* No seleccionar texto */
+    
+    transition: all 0.3s ease-in-out; /* Transición suave para efectos hover */
+}
+
+/* Efecto focus para accesibilidad */
+.projects__github-btn:focus {
+    outline: 3px solid var(--main-color); /* Outline visible para navegación con teclado */
+    outline-offset: 2px;
+}
+
+/* Efecto active (cuando se presiona) */
+.projects__github-btn:active {
+    transform: translateY(0px); /* Resetear la elevación */
+    box-shadow: 0 2px 8px rgba(13, 214, 90, 0.2); /* Sombra más sutil */
+}
+
+.projects__github-btn:hover {
+
+    transform: translateY(-2px); /* Ligero movimiento hacia arriba */
+    box-shadow: 0 4px 15px rgba(13, 214, 90, 0.3); /* Sombra verde al hacer hover */
+}
+
+.projects__github-btn .material-symbols-outlined {
+    font-size: 1.2rem; /* Tamaño del ícono */
+    pointer-events: none; /* El ícono no interfiere con los eventos del botón */
+}
+
+.projects__item-title {
+    margin: 1rem 0 0.5rem 0; /* Margen superior e inferior */
+    font-size: 1.2rem; /* Tamaño de fuente para el título */
+    font-weight: 700; /* Negrita para el título */
+}
+
+.projects__item-description {
+    margin-top: 1rem; /* Margen superior */
+    margin-bottom: 1rem; /* Margen inferior */
+    line-height: 1.5; /* Espaciado entre líneas para mejor legibilidad */
+    flex-grow: 1; /* Hacer que la descripción crezca para empujar el botón hacia abajo */
+}
+
+/* --------- PROJECTS MEDIA QUERIES --------- */
+
+/* Tablet y pantallas grandes (768px+) - 3 proyectos por fila */
+@container projects (min-width: 768px) {
+    .projects__container {
+        flex-direction: row; /* Cambiar a filas */
+        flex-wrap: wrap; /* Permitir que los elementos se envuelvan */
+        justify-content: center; /* Centrar los elementos */
+        gap: 1.5rem; /* Espacio entre proyectos */
+        padding: 1rem 1rem; /* Padding lateral */
+    }
+    
+    .projects__item {
+        min-width: 300px; /* Ancho mínimo para que se vean bien */
+        max-width: 400px; /* Ancho máximo para evitar que se vean demasiado grandes */
+        min-height: 40vh; /* Altura adecuada */
+    }
+    
+    .projects__item-img {
+        width: 85%; /* Imagen un poco más grande en pantallas grandes */
+    }
+}
+
+
+
+
+/* --------- PROJECTS ENDS --------- */
+
+/* --------- CONTACT SECTION --------- */
+
+.contact {
+    background-color: var(--main-bg-color); /* Fondo oscuro secundario */
+    min-height: 100vh; /* Altura mínima del contenedor igual a la ventana gráfica */
+
+    /* Estilos de contenedor en funcion del ancho del header */
+    container-name: contact; /* Nombrar el contenedor como 'contact' */
+    container-type: inline-size; /* Habilitar contenedores de tamaño en línea */
+}
+
+.contact__title {
+    text-align: center; /* Centrar el texto */
+    width: 100%; /* Asegurar ancho completo */
+    padding: 10vh 0 5vh 0; /* Espacio superior del 10% de la ventana y 5% inferior */
+    background: linear-gradient(90deg, #bada05, #0cd65af5); /* Degradado de color para el logo */
+    background-clip: text; /* Recortar el fondo al texto */
+    color: transparent;
+}
+
+.contact__container {
+    display: flex; /* Usar flexbox para layout */
+    align-items: center; /* Alinear verticalmente los elementos */
+    justify-content: center; /* Centrar verticalmente el contenido */
+    max-width: 1400px; /* Ancho máximo del contenedor */
+    margin: auto; /* Centrar el contenedor */
+    padding: 0 20px; /* Padding lateral */
+    height: 100%; /* Altura del 100% de la ventana gráfica */
+}
+
+
+.contact__social-icons {
+    display: flex;
+    list-style: none; /*Elimina los puntos de las listas */ 
+    gap: 50px; /* Espacio entre los iconos - mobile-first */
+    justify-content: center; /* Centrar horizontalmente los iconos */
+    align-items: center; /* Centrar verticalmente los iconos */
+    margin-top: 20px; /* Separación superior */
+    
+    
+    /* Por defecto en fila (para móvil también) */
+    flex-direction: column;
+}
+
+.contact .icon-socials {
+    width: 80px; /* Iconos grandes por defecto (móvil) */
+    height: 80px;
+    padding: 12px;
+    margin: 10px;
+    border: 3px solid var(--main-color);
+    box-shadow: 0 0 30px var(--main-color);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.contact .icon-socials:hover {
+    transform: scale(1.3); /* Efecto hover más pronunciado */
+    box-shadow: 0 0 40px var(--main-color), 0 0 80px var(--main-color); /* Sombra aún más intensa al hover */
+}
+
+/* ---------- CONTACT MEDIA QUERIES ------- */
+
+
+
+/* Responsive para pantallas más grandes (desktop) */
+@media (min-width: 769px) {
+
+    .contact {
+        min-height: 100vh; /* Mantener altura completa para centrado vertical */
+        display: flex; /* Usar flexbox para centrado vertical */
+        flex-direction: column; /* Dirección de columna */
+        justify-content: center; /* Centrar verticalmente todo el contenido */
+        align-items: center; /* Centrar horizontalmente */
+    }
+
+    .contact .icon-socials {
+        width: 200px; /* Iconos apropiados para desktop */
+        height: 200px;
+        padding: 8px;
+        margin: 5px;
+    }
+    
+    .contact__social-icons {
+        gap: 50px; /* Más espacio entre iconos en desktop */
+        margin-top: 0px; /* Separación superior */
+        margin-bottom: 100px;
+        flex-direction: row; /* Cambiar a fila en pantallas más grandes */
+    }
+    
+    .contact__container {
+        
+        height: auto; /* Altura automática en lugar de 100% */
+    }
+
+    .contact__title {
+        text-align: center; /* Centrar el texto */
+        width: 100%; /* Asegurar ancho completo */
+        padding: 10vh 0 0 0; /* Espacio superior del 10% de la ventana y 5% inferior */
+    }
+    
+
+}
+
+/* ---------- CONTACT ENDS --------- */
+
+/* --------- FOOTER SECTION --------- */
+footer {
+    padding: 10px; /* Padding alrededor del footer */;
+    text-align: center; /* Centramos el texto */
+    background: linear-gradient(90deg, #bada05, #0cd65af5); /* Degradado de color el fondo de las cajas*/
+    color: var(--main-bg-color);
+    font-size: 22px;
+
+}
+
+.footer__text { 
+    font-size: 0.8rem; 
+    margin-top: 0.5rem; 
+    opacity: 0.8;
+}
