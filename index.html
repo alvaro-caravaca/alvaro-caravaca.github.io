@@ -1,351 +1,1079 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Álvaro Portfolio</title>
-
-    <!-- Link CSS -->
-    <link rel="stylesheet" href="static/css/styles.css">
-
-    <!-- Link Google Icon  -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-
-    <!-- Link Google Fonts Montserrat -->
+    <title>Álvaro Caravaca — DevOps Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ── CSS Variables ── */
+        :root {
+            --bg-primary:   #f5f5f7;
+            --bg-secondary: #ffffff;
+            --bg-card:      #ffffff;
+            --text-primary:   #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent:       #0071e3;
+            --accent-hover: #0077ed;
+            --border:       rgba(0, 0, 0, 0.08);
+            --shadow:       0 4px 24px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 10px 36px rgba(0, 0, 0, 0.13);
+            --navbar-bg:    rgba(245, 245, 247, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --progress-bg:  #e5e5ea;
+            --tag-bg:       #f0f0f5;
+            --tag-text:     #1d1d1f;
+        }
 
+        [data-theme="dark"] {
+            --bg-primary:   #0d0d0f;
+            --bg-secondary: #1c1c1e;
+            --bg-card:      #2c2c2e;
+            --text-primary:   #f5f5f7;
+            --text-secondary: #8e8e93;
+            --accent:       #2997ff;
+            --accent-hover: #409cff;
+            --border:       rgba(255, 255, 255, 0.09);
+            --shadow:       0 4px 24px rgba(0, 0, 0, 0.45);
+            --shadow-hover: 0 10px 36px rgba(0, 0, 0, 0.65);
+            --navbar-bg:    rgba(13, 13, 15, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --progress-bg:  #3a3a3c;
+            --tag-bg:       #3a3a3c;
+            --tag-text:     #f5f5f7;
+        }
+
+        /* ── Reset ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            height: 60px;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: background 0.3s;
+        }
+
+        .navbar__inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar__logo {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .navbar__logo span { color: var(--accent); }
+
+        .navbar__links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+        .navbar__links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: color 0.2s, background 0.2s;
+        }
+        .navbar__links a:hover,
+        .navbar__links a.active {
+            color: var(--text-primary);
+            background: var(--border);
+        }
+        .navbar__links a.active { color: var(--accent); }
+
+        .navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.3s;
+        }
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            transition: transform 0.3s ease;
+        }
+        [data-theme="dark"] .theme-toggle::after { transform: translateX(22px); }
+        .toggle-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6rem;
+            pointer-events: none;
+            line-height: 1;
+        }
+        .toggle-sun { left: 5px; }
+        .toggle-moon { right: 4px; }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 22px; height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Mobile nav */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 60px; left: 0; right: 0;
+            z-index: 999;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 12px 20px 16px;
+        }
+        .mobile-nav.open { display: block; }
+        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+        .mobile-nav ul a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .mobile-nav ul a:hover { background: var(--border); }
+
+        /* ── Layout helpers ── */
+        .section-wrap {
+            width: 100%;
+        }
+        .section-wrap--alt {
+            background: var(--bg-secondary);
+            transition: background 0.3s;
+        }
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 88px 24px;
+        }
+        section.section-inner { padding-top: 88px; }
+
+        .section-title {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 52px;
+        }
+
+        /* ── Card base ── */
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ── Hero ── */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 24px 80px;
+            display: flex;
+            align-items: center;
+            gap: 72px;
+            width: 100%;
+        }
+
+        .hero-photo { flex-shrink: 0; }
+        .hero-photo img {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--border);
+            box-shadow: var(--shadow);
+            display: block;
+        }
+        .hero-photo-fallback {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #30d158);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-content { flex: 1; }
+        .hero-tag {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+            letter-spacing: 0.02em;
+        }
+        .hero-name {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+        .hero-name span { color: var(--accent); }
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.75;
+            max-width: 520px;
+            margin-bottom: 36px;
+            text-align: justify;
+        }
+        .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+        .btn-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(0,113,227,.32);
+        }
+        .btn-outline {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* ── Education ── */
+        .edu-group { margin-bottom: 44px; }
+        .edu-group:last-child { margin-bottom: 0; }
+        .edu-group__label {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        .edu-card { padding: 26px; }
+        .edu-card__icon {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            margin-bottom: 14px;
+            display: block;
+            border-radius: 10px;
+        }
+        .edu-card__title {
+            font-size: 0.97rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .edu-card__inst {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 3px;
+        }
+        .edu-card__dates {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        .edu-card__desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ── Skills ── */
+        .skills-categories { display: flex; flex-direction: column; gap: 44px; }
+        .skills-cat-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+        .skill-card {
+            padding: 16px 14px;
+        }
+        .skill-card__icon {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .skill-card__name {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: var(--text-primary);
+        }
+
+        /* ── Projects ── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 380px));
+            gap: 20px;
+            justify-content: center;
+        }
+        .project-card {
+            overflow: hidden;
+        }
+        .project-card__header {
+            height: 118px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            overflow: hidden;
+        }
+        .project-card__header img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+            display: block;
+        }
+        .g1 { background: linear-gradient(135deg,#667eea,#764ba2); }
+        .g2 { background: linear-gradient(135deg,#f093fb,#f5576c); }
+        .g3 { background: linear-gradient(135deg,#4facfe,#00f2fe); }
+        .g4 { background: linear-gradient(135deg,#43e97b,#38f9d7); }
+        .g5 { background: linear-gradient(135deg,#fa709a,#fee140); }
+        .g6 { background: linear-gradient(135deg,#a18cd1,#fbc2eb); }
+
+        .project-card__body { padding: 22px; }
+        .project-card__title {
+            font-size: 0.97rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .project-card__desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .tag {
+            background: var(--tag-bg);
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 50px;
+        }
+        .project-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent);
+            font-size: 0.83rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.2s;
+        }
+        .project-card__link:hover { gap: 9px; }
+
+        /* ── Contact ── */
+        .contact-info-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .contact-info-text {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin-bottom: 36px;
+            text-align: center;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s, color 0.2s;
+        }
+        .contact-link:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow-hover);
+            color: var(--accent);
+        }
+        .contact-link__icon {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .contact-link__label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: block;
+        }
+        .contact-link__value {
+            font-size: 0.88rem;
+            font-weight: 500;
+            display: block;
+        }
+
+
+        /* ── Scroll progress bar ── */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), #30d158);
+            z-index: 2000;
+            transition: width 0.08s linear;
+        }
+
+        /* ── Fade-in on scroll ── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Typewriter ── */
+        .hero-subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 16px;
+            min-height: 1.6em;
+        }
+        .tw-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--accent);
+            margin-left: 1px;
+            vertical-align: middle;
+            animation: cursorBlink 0.75s step-end infinite;
+        }
+        @keyframes cursorBlink { 50% { opacity: 0; } }
+
+        /* ── Back to top ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 44px; height: 44px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,113,227,.4);
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.3s, transform 0.3s, background 0.2s;
+            z-index: 998;
+            pointer-events: none;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-to-top:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 36px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+        }
+        footer strong { color: var(--text-primary); }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .navbar__links { display: none; }
+            .hamburger { display: flex; }
+
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 28px;
+                padding-top: 96px;
+            }
+            .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero-cta { justify-content: center; }
+
+            .contact-layout { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+
+            .section-inner { padding: 64px 18px; }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+            .edu-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 
 <body>
-    
-    <header class="header">
-        
-        <a href="#home" class="header__logo">Alvaro <span>CJ</span></a>
 
-        <input type="checkbox" class="header__checkbox" id="header-menu">
-        <label for="header-menu" class="material-symbols-outlined header__menu-icon" role="button">menu</label>
+    <div class="scroll-progress" id="scrollProgress"></div>
 
-        <nav class="header__nav">
-            <ul class="header__nav-list">
-                <li class="header__nav-item"><a href="#home" onclick="document.getElementById('header-menu').checked = false">Home</a></li>
-                <li class="header__nav-item"><a href="#education" onclick="document.getElementById('header-menu').checked = false">Education</a></li>
-                <li class="header__nav-item"><a href="#skills" onclick="document.getElementById('header-menu').checked = false">Skills</a></li>
-                <li class="header__nav-item"><a href="#projects" onclick="document.getElementById('header-menu').checked = false">Projects</a></li>
-                <li class="header__nav-item"><a href="#contact" onclick="document.getElementById('header-menu').checked = false">Contact</a></li>
+    <!-- ── Navbar ── -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="navbar__inner">
+            <a href="#home" class="navbar__logo">Álvaro <span>CJ</span></a>
+
+            <ul class="navbar__links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-        </nav>
 
-        
-    </header>
-    
-    <main class="profile" id="home">
-        <div class="profile__wrapper">
+            <div class="navbar__actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+                    <span class="toggle-icon toggle-sun">☀️</span>
+                    <span class="toggle-icon toggle-moon">🌙</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
 
+    <!-- Mobile nav -->
+    <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+        <ul>
+            <li><a href="#home"      onclick="closeMenu()">Home</a></li>
+            <li><a href="#education" onclick="closeMenu()">Education</a></li>
+            <li><a href="#skills"    onclick="closeMenu()">Skills</a></li>
+            <li><a href="#projects"  onclick="closeMenu()">Projects</a></li>
+            <li><a href="#contact"   onclick="closeMenu()">Contact</a></li>
+        </ul>
+    </div>
 
-            <div class="profile__img-container">
-                <img src="../static/images/alvaro_avatar_gradiente.png" class="profile__img" alt="Foto Alvaro Caravaca Jimeno" title="Foto Alvaro Caravaca Jimeno">
+    <!-- ── Hero ── -->
+    <div id="home">
+        <div class="hero-inner">
+            <div class="hero-photo">
+                <img src="static/images/alvaro_avatar.png"
+                     alt="Álvaro Caravaca Jimeno"
+                     id="heroImg"
+                     onerror="this.style.display='none';document.getElementById('heroFallback').style.display='flex'">
+                <div class="hero-photo-fallback" id="heroFallback">AC</div>
             </div>
 
-            <div class="profile__data-container">
+            <div class="hero-content">
+<h1 class="hero-name">Hi, I'm <span>Álvaro</span><br><span>Caravaca Jimeno</span></h1>
+                <p class="hero-subtitle"><span id="typewriter"></span><span class="tw-cursor"></span></p>
+                <p class="hero-desc">
+                    DevOps Engineer based in Spain focused on automating infrastructure and accelerating software delivery.
+                    Experienced in designing CI/CD pipelines, orchestrating microservices with Kubernetes and Helm,
+                    and building cloud infrastructure on AWS and Azure with Terraform and Ansible.
+                </p>
+                <div class="hero-cta">
+                    <a href="https://www.linkedin.com/in/alvarocaravacajimeno/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-primary"><img class="btn-icon" src="static/images/linkedin.png" alt="LinkedIn"> LinkedIn</a>
+                    <a href="https://github.com/alvaro-caravaca"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-outline"><img class="btn-icon" src="static/images/github.png" alt="GitHub"> GitHub</a>
+                    <a href="mailto:alvarocaravacajimeno@gmail.com"
+                       class="btn btn-outline"><img class="btn-icon" src="static/images/email.png" alt="Email"> Email me</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                <div class="profile__data">
-                    <div class="profile__description">
-                        <h1>Hi, I'm Alvaro <span>Caravaca Jimeno</span></h1>
-                        <h3><span>DevOps Engineer</span></h3>
-                        <p>I am a DevOps Engineer based in Spain with a passion for building robust and scalable systems. I bring solid experience in designing CI/CD pipelines and managing microservices using Kubernetes and Helm. My expertise covers cloud infrastructure on AWS and Azure, leveraging Terraform and Ansible for automation, and includes EKS, AKS, and PostgreSQL database administration. I thrive in dynamic, high-demand settings and am always eager to learn, collaborate, and drive continuous improvements.</p>
+    <!-- ── Education ── -->
+    <div class="section-wrap section-wrap--alt" id="education">
+        <div class="section-inner">
+            <h2 class="section-title">Education</h2>
+            <p class="section-sub">Academic degrees and professional certifications</p>
+            <div class="edu-group">
+                <div class="edu-group__label">University Degrees</div>
+                <div class="edu-grid">
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/umh_logo.jpg" alt="Universidad Miguel Hernández">
+                        <div class="edu-card__title">Master's Degree in Telecommunications Engineering</div>
+                        <div class="edu-card__inst">Miguel Hernández University</div>
+                        <div class="edu-card__dates">2020 – 2022</div>
+                    </div>
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/umh_logo.jpg" alt="Universidad Miguel Hernández">
+                        <div class="edu-card__title">Bachelor's Degree in Telecommunication Technologies Engineering</div>
+                        <div class="edu-card__inst">Miguel Hernández University</div>
+                        <div class="edu-card__dates">2014 – 2019</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="edu-group">
+                <div class="edu-group__label">Certifications</div>
+                <div class="edu-grid">
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/kubernetes.png" alt="Kubernetes">
+                        <div class="edu-card__title">Certified Kubernetes Administrator (CKA)</div>
+                        <div class="edu-card__inst">Cloud Native Computing Foundation</div>
+                        <div class="edu-card__dates">2023</div>
+                        <div class="edu-card__desc">Container orchestration, workload management, networking and storage in Kubernetes clusters.</div>
+                    </div>
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/aws.png" alt="AWS">
+                        <div class="edu-card__title">AWS Certified Solutions Architect – Associate</div>
+                        <div class="edu-card__inst">Amazon Web Services</div>
+                        <div class="edu-card__dates">2023</div>
+                        <div class="edu-card__desc">Designing resilient, cost-optimised distributed systems on AWS cloud.</div>
+                    </div>
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/aws.png" alt="AWS">
+                        <div class="edu-card__title">AWS Certified Cloud Practitioner</div>
+                        <div class="edu-card__inst">Amazon Web Services</div>
+                        <div class="edu-card__dates">2022</div>
+                        <div class="edu-card__desc">Foundational understanding of AWS cloud services, billing, security and architectural best practices.</div>
+                    </div>
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/azure.png" alt="Azure">
+                        <div class="edu-card__title">Microsoft Certified: Azure Fundamentals (AZ-900)</div>
+                        <div class="edu-card__inst">Microsoft</div>
+                        <div class="edu-card__dates">2022</div>
+                        <div class="edu-card__desc">Core Azure services, cloud concepts, security, privacy and compliance on Azure.</div>
+                    </div>
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/terraform.webp" alt="Terraform">
+                        <div class="edu-card__title">HashiCorp Certified: Terraform Associate</div>
+                        <div class="edu-card__inst">HashiCorp</div>
+                        <div class="edu-card__dates">2022</div>
+                        <div class="edu-card__desc">Infrastructure as Code — provisioning and managing cloud resources with Terraform.</div>
+                    </div>
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/github-logo.png" alt="GitHub">
+                        <div class="edu-card__title">GitHub Foundations</div>
+                        <div class="edu-card__inst">GitHub</div>
+                        <div class="edu-card__dates">2024</div>
+                        <div class="edu-card__desc">Core Git and GitHub concepts including repositories, branching, pull requests and collaboration workflows.</div>
+                    </div>
+
+                    <div class="card edu-card">
+                        <img class="edu-card__icon" src="static/images/github-logo.png" alt="GitHub">
+                        <div class="edu-card__title">GitHub Actions</div>
+                        <div class="edu-card__inst">GitHub</div>
+                        <div class="edu-card__dates">2024</div>
+                        <div class="edu-card__desc">Automating CI/CD workflows, writing custom actions and managing secrets and environments in GitHub Actions.</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Skills ── -->
+    <div class="section-wrap" id="skills">
+        <div class="section-inner">
+            <h2 class="section-title">Skills</h2>
+            <p class="section-sub">Tools and technologies I work with daily</p>
+            <div class="skills-categories" id="skillsContainer">
+
+                <div class="skills-category">
+                    <div class="skills-cat-title">Cloud &amp; Infrastructure</div>
+                    <div class="skills-grid">
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/aws.png" alt="AWS"><div class="skill-card__name">AWS</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/azure.png" alt="Azure"><div class="skill-card__name">Azure</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/gcp.png" alt="GCP"><div class="skill-card__name">GCP</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/terraform.webp" alt="Terraform"><div class="skill-card__name">Terraform</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/ansible.png" alt="Ansible"><div class="skill-card__name">Ansible</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/postgresql.png" alt="PostgreSQL"><div class="skill-card__name">PostgreSQL</div></div>
                     </div>
                 </div>
 
-                <div class="profile__socials">
-                    <ul class="profile__social-icons">
-                        <li>
-                            <a class="linkedin" href="https://www.linkedin.com/in/alvarocaravacajimeno/" target="_blank" rel="noopener noreferrer nofollow">
-                                <img class="icon-socials linkedin-icon" src="../static/images/linkedin_green.png" alt="Link to LinkedIn">
-                            </a>
-                        </li> 
-                        
-                        <li>
-                            <a class="github" href="https://github.com/alvaro-caravaca" target="_blank" rel="noopener noreferrer nofollow">
-                                <img class="icon-socials github-icon" src="../static/images/github_green.png" alt="Link to GitHub">
-                            </a>
-                        </li>
+                <div class="skills-category">
+                    <div class="skills-cat-title">Containers &amp; Orchestration</div>
+                    <div class="skills-grid">
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/docker.png" alt="Docker"><div class="skill-card__name">Docker</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/kubernetes.png" alt="Kubernetes"><div class="skill-card__name">Kubernetes</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/helm.png" alt="Helm"><div class="skill-card__name">Helm</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/istio.png" alt="Istio"><div class="skill-card__name">Istio</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/velero.png" alt="Velero"><div class="skill-card__name">Velero</div></div>
+                    </div>
+                </div>
 
-                        <li>
-                            <a class="email" href="mailto:alvarocaravacajimeno@gmail.com">
-                                <img class="icon-socials email-icon" src="../static/images/email_green.png" alt="Link to Email">
-                            </a>
-                        </li>
-                    </ul>
+                <div class="skills-category">
+                    <div class="skills-cat-title">CI/CD &amp; Version Control</div>
+                    <div class="skills-grid">
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/argo-cd.png" alt="Argo CD"><div class="skill-card__name">Argo CD</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/github-logo.png" alt="GitHub"><div class="skill-card__name">GitHub</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/gitlab.png" alt="GitLab"><div class="skill-card__name">GitLab</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/jenkins.png" alt="Jenkins"><div class="skill-card__name">Jenkins</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/bitbucket.png" alt="Bitbucket"><div class="skill-card__name">Bitbucket</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/vault.png" alt="Vault"><div class="skill-card__name">Vault</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/consul.png" alt="Consul"><div class="skill-card__name">Consul</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/nexus.png" alt="Nexus"><div class="skill-card__name">Nexus</div></div>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-cat-title">Languages</div>
+                    <div class="skills-grid">
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/python.png" alt="Python"><div class="skill-card__name">Python</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/java.png" alt="Java"><div class="skill-card__name">Java</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/html.png" alt="HTML"><div class="skill-card__name">HTML</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/css.png" alt="CSS"><div class="skill-card__name">CSS</div></div>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-cat-title">Observability &amp; Quality</div>
+                    <div class="skills-grid">
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/prometheus.png" alt="Prometheus"><div class="skill-card__name">Prometheus</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/grafana.png" alt="Grafana"><div class="skill-card__name">Grafana</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/elasticsearch.png" alt="Elasticsearch"><div class="skill-card__name">Elasticsearch</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/logstash.png" alt="Logstash"><div class="skill-card__name">Logstash</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/kibana.png" alt="Kibana"><div class="skill-card__name">Kibana</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/sonarqube.png" alt="SonarQube"><div class="skill-card__name">SonarQube</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/katalon.png" alt="Katalon"><div class="skill-card__name">Katalon</div></div>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-cat-title">Management &amp; Collaboration</div>
+                    <div class="skills-grid">
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/jira.png" alt="Jira"><div class="skill-card__name">Jira</div></div>
+                        <div class="card skill-card"><img class="skill-card__icon" src="static/images/confluence.png" alt="Confluence"><div class="skill-card__name">Confluence</div></div>
+                    </div>
                 </div>
 
             </div>
         </div>
-    </main>
+    </div>
 
-    <section class="education" id="education">
-        <h2 class="education__title">Education</h2>
-        
-        <div class="education__specialty-container">
+    <!-- ── Projects ── -->
+    <div class="section-wrap section-wrap--alt" id="projects">
+        <div class="section-inner">
+            <h2 class="section-title">Projects</h2>
+            <p class="section-sub">A selection of things I've built and contributed to</p>
+            <div class="projects-grid">
 
-            <div class="education__specialty">
-                <div class="education__center">
-                    <img class="education__img" src="../static/images/umh_logo.jpg" alt="Logo Universidad Miguel Hernández" title="Logo Universidad Miguel Hernández">
+                <div class="card project-card">
+                    <div class="project-card__header" style="background:#000;">
+                        <img src="static/images/project_portfolio_new.png" alt="DevOps Portfolio preview">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__title">DevOps Portfolio</div>
+                        <div class="project-card__desc">Responsive single-page portfolio built with HTML, CSS and JavaScript, with dark/light mode.</div>
+                        <div class="tags">
+                            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                        </div>
+                        <a href="https://github.com/alvaro-caravaca/alvaro-caravaca.github.io" target="_blank" rel="noopener noreferrer" class="project-card__link">View on GitHub →</a>
+                    </div>
                 </div>
-                <div class="education__description">
-                    <h4 class="education__specialty-name">Master’s Degree in Telecommunications Engineering</h4>
-                    <p class="education__specialty-description">Miguel Hernández University</p>
-                    <p class="education__specialty-description">2020 - 2022</p>
-                </div>
-           </div>
 
-            <div class="education__specialty">
-                <div class="education__center">
-                    <img class="education__img" src="../static/images/umh_logo.jpg" alt="Logo Universidad Miguel Hernández" title="Logo Universidad Miguel Hernández">
-                </div>
-                <div class="education__description">
-                    <h4 class="education__specialty-name">Bachelor’s Degree in Telecommunication Technologies Engineering</h4>
-                    <p class="education__specialty-description">Miguel Hernández University</p>
-                    <p class="education__specialty-description">2014 - 2019</p>
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <section class="skills" id="skills">
-        <h2 class="skills__title">Skills</h2>
-        <div class="skills-container">
-
-
-            <div class="skills__item">
-                <img src="../static/images/azure.png" class="skills__item-logo" alt="Logo Azure" title="Logo Azure">
-                <h4 class="skills__item-name">Azure</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/aws.png" class="skills__item-logo" alt="Logo AWS" title="Logo AWS">
-                <h4 class="skills__item-name">AWS</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/gcp.png" class="skills__item-logo" alt="Logo GCP" title="Logo GCP">
-                <h4 class="skills__item-name">GCP</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/ansible.png" class="skills__item-logo" alt="Logo Ansible" title="Logo Ansible">
-                <h4 class="skills__item-name">Ansible</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/terraform.webp" class="skills__item-logo" alt="Logo Terraform" title="Logo Terraform">
-                <h4 class="skills__item-name">Terraform</h4>
-            </div>        
-
-            <div class="skills__item">
-                <img src="../static/images/docker.png" class="skills__item-logo" alt="Logo Docker" title="Logo Docker">
-                <h4 class="skills__item-name">Docker</h4>
-            </div>
-
-
-            <div class="skills__item">
-                <img src="../static/images/kubernetes.png" class="skills__item-logo" alt="Logo Kubernetes" title="Logo Kubernetes">
-                <h4 class="skills__item-name">Kubernetes</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/helm.png" class="skills__item-logo" alt="Logo Helm" title="Logo Helm">
-                <h4 class="skills__item-name">Helm</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/velero.png" class="skills__item-logo" alt="Logo Velero" title="Logo Velero">
-                <h4 class="skills__item-name">Velero</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/istio.png" class="skills__item-logo" alt="Logo Istio" title="Logo Istio">
-                <h4 class="skills__item-name">Istio</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/argo-cd.png" class="skills__item-logo" alt="Logo Argo CD" title="Logo Argo CD">
-                <h4 class="skills__item-name">Argo CD</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/github-logo.png" class="skills__item-logo" alt="Logo GitHub" title="Logo GitHub">
-                <h4 class="skills__item-name">GitHub</h4>
-            </div>
-        
-            <div class="skills__item">
-                <img src="../static/images/gitlab.png" class="skills__item-logo" alt="Logo GitLab" title="Logo GitLab">
-                <h4 class="skills__item-name">GitLab</h4>
-            </div>
-        
-            <div class="skills__item">
-                <img src="../static/images/jenkins.png" class="skills__item-logo" alt="Logo Jenkins" title="Logo Jenkins">
-                <h4 class="skills__item-name">Jenkins</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/vault.png" class="skills__item-logo" alt="Logo Vault" title="Logo Vault">
-                <h4 class="skills__item-name">Vault</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/consul.png" class="skills__item-logo" alt="Logo Consul" title="Logo Consul">
-                <h4 class="skills__item-name">Consul</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/postgresql.png" class="skills__item-logo" alt="Logo PostgreSQL" title="Logo PostgreSQL">
-                <h4 class="skills__item-name">PostgreSQL</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/prometheus.png" class="skills__item-logo" alt="Logo Prometheus" title="Logo Prometheus">
-                <h4 class="skills__item-name">Prometheus</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/elasticsearch.png" class="skills__item-logo" alt="Logo Elasticsearch" title="Logo Elasticsearch">
-                <h4 class="skills__item-name">Elasticsearch</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/logstash.png" class="skills__item-logo" alt="Logo Logstash" title="Logo Logstash">
-                <h4 class="skills__item-name">Logstash</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/kibana.png" class="skills__item-logo" alt="Logo Kibana" title="Logo Kibana">
-                <h4 class="skills__item-name">Kibana</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/grafana.png" class="skills__item-logo" alt="Logo Grafana" title="Logo Grafana">
-                <h4 class="skills__item-name">Grafana</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/sonarqube.png" class="skills__item-logo" alt="Logo SonarQube" title="Logo SonarQube">
-                <h4 class="skills__item-name">SonarQube</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/nexus.png" class="skills__item-logo" alt="Logo Nexus" title="Logo Nexus">
-                <h4 class="skills__item-name">Nexus</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/bitbucket.png" class="skills__item-logo" alt="Logo Bitbucket" title="Logo Bitbucket">
-                <h4 class="skills__item-name">Bitbucket</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/salesforce.png" class="skills__item-logo" alt="Logo Salesforce" title="Logo Salesforce">
-                <h4 class="skills__item-name">Salesforce</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/jira.png" class="skills__item-logo" alt="Logo Jira" title="Logo Jira">
-                <h4 class="skills__item-name">Jira</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/confluence.png" class="skills__item-logo" alt="Logo Confluence" title="Logo Confluence">
-                <h4 class="skills__item-name">Confluence</h4>
-            </div>
-        
-            <div class="skills__item">
-                <img src="../static/images/katalon.png" class="skills__item-logo" alt="Logo Katalon" title="Logo Katalon">
-                <h4 class="skills__item-name">Katalon</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/python.png" class="skills__item-logo" alt="Logo Python" title="Logo Python">
-                <h4 class="skills__item-name">Python</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/java.png" class="skills__item-logo" alt="Logo Java" title="Logo Java">
-                <h4 class="skills__item-name">Java</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/html.png" class="skills__item-logo" alt="Logo HTML" title="Logo HTML">
-                <h4 class="skills__item-name">HTML</h4>
-            </div>
-
-            <div class="skills__item">
-                <img src="../static/images/css.png" class="skills__item-logo" alt="Logo CSS" title="Logo CSS">
-                <h4 class="skills__item-name">CSS</h4>
             </div>
         </div>
+    </div>
 
-    </section>
-
-    <section class="projects" id="projects">
-        <h2 class="projects__title">Projects</h2>
-
-        <div class="projects__container">
-
-            <div class="projects__item">
-                <img src="../static/images/project_portfolio.png" class="projects__item-img" alt="Project Portfolio" title="Project Portfolio">
-                <h4 class="projects__item-title">Responsive Portfolio (HTML & CSS)</h4>
-                <p class="projects__item-description">A portfolio developed exclusively with HTML and CSS. The Mobile First technique was applied to ensure a fully responsive design, optimized for seamless viewing on any screen size.</p>
-                <a href="https://github.com/alvaro-caravaca/alvaro-caravaca.github.io" target="_blank" rel="noopener noreferrer nofollow" class="projects__github-btn" role="button">
-                    <i class="material-symbols-outlined" aria-hidden="true">code</i>
-                    View on GitHub
-                </a>
-            </div>
-
+    <!-- ── Contact ── -->
+    <div class="section-wrap" id="contact">
+        <div class="section-inner">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-sub">Let's build something great together</p>
+            <div class="contact-info-title">Get in touch</div>
+                <div class="contact-info-text">I'm always open to discussing new DevOps challenges, cloud architecture projects, or simply connecting with the community.</div>
+                <div class="contact-links">
+                    <a href="mailto:alvarocaravacajimeno@gmail.com" class="contact-link">
+                        <img class="contact-link__icon" src="static/images/email.png" alt="Email">
+                        <div>
+                            <span class="contact-link__label">Email</span>
+                            <span class="contact-link__value">alvarocaravacajimeno@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/alvarocaravacajimeno/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                        <img class="contact-link__icon" src="static/images/linkedin.png" alt="LinkedIn">
+                        <div>
+                            <span class="contact-link__label">LinkedIn</span>
+                            <span class="contact-link__value">/in/alvarocaravacajimeno</span>
+                        </div>
+                    </a>
+                    <a href="https://github.com/alvaro-caravaca" target="_blank" rel="noopener noreferrer" class="contact-link">
+                        <img class="contact-link__icon" src="static/images/github.png" alt="GitHub">
+                        <div>
+                            <span class="contact-link__label">GitHub</span>
+                            <span class="contact-link__value">alvaro-caravaca</span>
+                        </div>
+                    </a>
+                </div>
         </div>
+    </div>
 
-    </section>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
-    <section class="contact" id="contact">
-        <h2 class="contact__title">Contact</h2>
-
-        <div class="contact__container">
-
-                <ul class="contact__social-icons">
-                    <li>
-                        <a class="linkedin" href="https://www.linkedin.com/in/alvarocaravacajimeno/" target="_blank" rel="noopener noreferrer nofollow">
-                            <img class="icon-socials linkedin-icon" src="../static/images/linkedin_green.png" alt="Link to LinkedIn">
-                        </a>
-                    </li> 
-                        
-                    <li>
-                        <a class="github" href="https://github.com/alvaro-caravaca" target="_blank" rel="noopener noreferrer nofollow">
-                            <img class="icon-socials github-icon" src="../static/images/github_green.png" alt="Link to GitHub">
-                        </a>
-                    </li>
-
-                    <li>
-                        <a class="email" href="mailto:alvarocaravacajimeno@gmail.com">
-                            <img class="icon-socials email-icon" src="../static/images/email_green.png" alt="Link to Email">
-                        </a>
-                    </li>
-                </ul>
-        </div>
-    </section>
-
+    <!-- ── Footer ── -->
     <footer>
-        <div class="footer__divider"></div>
-        <p class="footer__text-main">
-            Made with ❤️ by <strong>Álvaro Caravaca Jimeno</strong>
-        </p>
-        <p class="footer__text" style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.8;">
-            © 2025 • DevOps Engineer • Portfolio
-        </p>
+        <p>Made with ❤️ by <strong>Álvaro Caravaca Jimeno</strong></p>
+        <p style="margin-top:6px;font-size:.8rem;">© 2026 · DevOps Engineer · Spain</p>
     </footer>
 
-</body>
+    <script>
+        /* ── Theme ── */
+        const html         = document.documentElement;
+        const themeToggle  = document.getElementById('themeToggle');
 
+        const saved = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', saved);
+
+        themeToggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+
+        /* ── Hamburger ── */
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+
+        hamburger.addEventListener('click', () => {
+            const open = mobileNav.classList.toggle('open');
+            hamburger.classList.toggle('open', open);
+            hamburger.setAttribute('aria-expanded', open);
+        });
+
+        function closeMenu() {
+            mobileNav.classList.remove('open');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) closeMenu();
+        });
+
+        /* ── Scroll progress bar ── */
+        const scrollBar = document.getElementById('scrollProgress');
+
+        /* ── Back to top ── */
+        const backToTop = document.getElementById('backToTop');
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        window.addEventListener('scroll', () => {
+            const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+            scrollBar.style.width = pct + '%';
+            backToTop.classList.toggle('visible', window.scrollY > 400);
+        }, { passive: true });
+
+        /* ── Fade-in on scroll ── */
+        const fadeObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                fadeObs.unobserve(entry.target);
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .section-title, .section-sub, .skills-cat-title, .edu-group__label, .contact-link, .hero-cta, .hero-desc, .hero-subtitle, .contact-info-title, .contact-info-text').forEach(el => {
+            el.classList.add('fade-in');
+            fadeObs.observe(el);
+        });
+
+        /* stagger delay for cards inside grids */
+        document.querySelectorAll('.edu-grid, .skills-grid, .projects-grid, .contact-links').forEach(grid => {
+            grid.querySelectorAll('.card, .contact-link').forEach((el, i) => {
+                el.style.transitionDelay = `${i * 70}ms`;
+            });
+        });
+
+        /* ── Typewriter ── */
+        const twEl = document.getElementById('typewriter');
+        const twText = 'DevOps Engineer';
+        let twChar = 0;
+        function typeOnce() {
+            if (twChar < twText.length) {
+                twEl.textContent = twText.slice(0, ++twChar);
+                setTimeout(typeOnce, 85);
+            } else {
+                document.querySelector('.tw-cursor').style.animation = 'none';
+                document.querySelector('.tw-cursor').style.opacity = '0';
+            }
+        }
+        typeOnce();
+
+        /* ── Active nav link on scroll ── */
+        const sections  = document.querySelectorAll('[id]');
+        const navAnchors = document.querySelectorAll('.navbar__links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 80) current = s.id;
+            });
+            navAnchors.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+            });
+        }, { passive: true });
+
+    </script>
+
+</body>
 </html>
